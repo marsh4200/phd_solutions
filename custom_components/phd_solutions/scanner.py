@@ -102,7 +102,7 @@ def hosts_for(networks: Iterable[str], exclude: Iterable[str] = ()) -> list[str]
     return hosts
 
 
-def _clean(data: bytes) -> str:
+def clean_bytes(data: bytes, keep_lines: bool = False) -> str:
     """Strip telnet negotiation bytes and squash whitespace."""
     out = bytearray()
     i = 0
@@ -121,7 +121,11 @@ def _clean(data: bytes) -> str:
         if byte >= 0x20 or byte in (0x09, 0x0A, 0x0D):
             out.append(byte)
         i += 1
-    return " ".join(out.decode("utf-8", errors="ignore").split())
+    text = out.decode("utf-8", errors="ignore")
+    if keep_lines:
+        lines = (" ".join(line.split()) for line in text.replace("\r", "\n").split("\n"))
+        return "\n".join(line for line in lines if line)
+    return " ".join(text.split())
 
 
 async def _read(reader: asyncio.StreamReader, timeout: float, size: int = 1024) -> bytes:
@@ -158,15 +162,15 @@ async def probe(host: str, port: int, timeout: float = 0.6) -> ScanResult | None
             await writer.drain()
             data = await _read(reader, 1.5, 4096)
             match = _TITLE.search(data)
-            result.response = _clean(match.group(1) if match else data.split(b"\r\n", 1)[0])
+            result.response = clean_bytes(match.group(1) if match else data.split(b"\r\n", 1)[0])
         elif port in SSH_PORTS:
-            result.response = _clean(await _read(reader, 1.0))
+            result.response = clean_bytes(await _read(reader, 1.0))
         else:
             banner = await _read(reader, 0.5)
             writer.write(PROBE_COMMAND)
             await writer.drain()
             reply = await _read(reader, 1.0)
-            result.response = _clean(banner + b" " + reply)
+            result.response = clean_bytes(banner + b" " + reply)
     except OSError:
         pass
     finally:

@@ -51,8 +51,8 @@
         "data_description": {
           "host": "The IP address of the matrix, like 192.168.110.18.",
           "port": "The telnet control port. Usually 23.",
-          "inputs": "How many sources the matrix takes, like 4 for a 4x4.",
-          "outputs": "How many screens the matrix feeds, like 4 for a 4x4."
+          "inputs": "How many sources the matrix takes. 8 for the MXC-4K888.",
+          "outputs": "How many screens the matrix feeds. 8 for the MXC-4K888."
         }
       },
       "name_menu": {
@@ -232,6 +232,20 @@
               "input_15": "Input 15",
               "input_16": "Input 16"
             }
+          },
+          "presets_block": {
+            "name": "Presets",
+            "description": "Name the presets you've saved on the matrix (in its web page or front panel). Each named preset becomes a button. Leave blank to hide it.",
+            "data": {
+              "preset_1": "Preset 1",
+              "preset_2": "Preset 2",
+              "preset_3": "Preset 3",
+              "preset_4": "Preset 4",
+              "preset_5": "Preset 5",
+              "preset_6": "Preset 6",
+              "preset_7": "Preset 7",
+              "preset_8": "Preset 8"
+            }
           }
         }
       }
@@ -253,6 +267,15 @@
   "options": {
     "step": {
       "init": {
+        "title": "PHD Matrix options",
+        "description": "What would you like to change?",
+        "menu_options": {
+          "names": "Rename outputs, inputs and presets",
+          "add_command": "Add a custom serial command",
+          "remove_command": "Remove custom serial commands"
+        }
+      },
+      "names": {
         "title": "Name outputs and inputs",
         "description": "Rename outputs and inputs. Entity IDs stay the same, so dashboards and automations keep working.",
         "sections": {
@@ -421,13 +444,63 @@
               "input_15": "Input 15",
               "input_16": "Input 16"
             }
+          },
+          "presets_block": {
+            "name": "Presets",
+            "description": "Name the presets you've saved on the matrix (in its web page or front panel). Each named preset becomes a button. Leave blank to hide it.",
+            "data": {
+              "preset_1": "Preset 1",
+              "preset_2": "Preset 2",
+              "preset_3": "Preset 3",
+              "preset_4": "Preset 4",
+              "preset_5": "Preset 5",
+              "preset_6": "Preset 6",
+              "preset_7": "Preset 7",
+              "preset_8": "Preset 8"
+            }
           }
+        }
+      },
+      "add_command": {
+        "title": "Add a custom serial command",
+        "description": "Saves a command that the matrix sends out of an output's HDBaseT receiver, through its RS-232 port, to the TV or projector. It shows up as a button on that output.",
+        "data": {
+          "name": "Name",
+          "output": "Output",
+          "format": "Format",
+          "data": "Command",
+          "baud": "Baud rate"
+        },
+        "data_description": {
+          "name": "What the button is called, like Projector power on.",
+          "output": "Which receiver sends it. The TV or projector must be wired to that receiver's RS-232 port.",
+          "format": "ASCII for text commands, hex for byte codes like 25 50 4F 57 52 20 31 0D.",
+          "data": "The command from your TV or projector's RS-232 manual. It can't contain '!'.",
+          "baud": "The speed your TV or projector expects. Check its manual; 9600 is most common."
+        }
+      },
+      "remove_command": {
+        "title": "Remove custom serial commands",
+        "description": "Tick the commands to remove.",
+        "data": {
+          "commands": "Commands"
         }
       }
     },
     "error": {
       "duplicate_inputs": "Each input needs a different name.",
-      "duplicate_outputs": "Each output needs a different name."
+      "duplicate_outputs": "Each output needs a different name.",
+      "empty_command": "Enter a command.",
+      "exclamation": "The matrix uses '!' to end its own commands, so it can't be sent inside one.",
+      "bad_hex": "Hex commands can only use 0–9, A–F and spaces."
+    }
+  },
+  "selector": {
+    "format": {
+      "options": {
+        "ascii": "ASCII text",
+        "hex": "Hex bytes"
+      }
     }
   }
 }

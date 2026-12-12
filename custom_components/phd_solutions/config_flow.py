@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import ipaddress
 import logging
+import uuid
 
 import voluptuous as vol
 
@@ -17,9 +18,20 @@ from homeassistant.components import network
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import section
+from homeassistant.helpers.selector import (
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
+)
 
 from .const import (
+    CONF_COMMANDS,
     CONF_INPUT_NAMES,
+    CONF_PRESET_NAMES,
+    PRESET_COUNT,
+    SECTION_PRESETS,
+    preset_names,
     CONF_INPUTS,
     CONF_MODEL,
     CONF_NAME,
@@ -48,8 +60,8 @@ CHOICE_RESCAN = "__rescan__"
 # ---- Naming form, shared by setup and Configure -----------------------------
 
 
-def names_schema(in_names: list[str], out_names: list[str]) -> vol.Schema:
-    """One block per output, then one block holding every input."""
+def names_schema(in_names: list[str], out_names: list[str], presets: list[str]) -> vol.Schema:
+    """One block per output, then a block for the inputs and one for presets."""
     fields: dict = {}
     for i, name in enumerate(out_names, start=1):
         fields[vol.Required(f"output_{i}")] = section(
@@ -62,13 +74,27 @@ def names_schema(in_names: list[str], out_names: list[str]) -> vol.Schema:
         ),
         {"collapsed": False},
     )
+    fields[vol.Required(SECTION_PRESETS)] = section(
+        vol.Schema(
+            {
+                vol.Optional(f"preset_{n}", description={"suggested_value": name}): str
+                for n, name in enumerate(presets, start=1)
+            }
+        ),
+        {"collapsed": True},
+    )
     return vol.Schema(fields)
 
 
-def parse_names(user_input: dict, inputs: int, outputs: int) -> tuple[list[str], list[str]]:
+def parse_names(user_input: dict, inputs: int, outputs: int) -> tuple[list[str], list[str], list[str]]:
     out_raw = [user_input.get(f"output_{i}", {}).get(CONF_NAME, "") for i in range(1, outputs + 1)]
     in_raw = [user_input.get(SECTION_INPUTS, {}).get(f"input_{i}", "") for i in range(1, inputs + 1)]
-    return default_names(in_raw, inputs, "Input"), default_names(out_raw, outputs, "Output")
+    pre_raw = [user_input.get(SECTION_PRESETS, {}).get(f"preset_{n}", "") for n in range(1, PRESET_COUNT + 1)]
+    return (
+        default_names(in_raw, inputs, "Input"),
+        default_names(out_raw, outputs, "Output"),
+        preset_names(pre_raw),
+    )
 
 
 def names_error(in_names: list[str], out_names: list[str]) -> str | None:
@@ -258,31 +284,38 @@ class PHDConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         inputs, outputs = self._data[CONF_INPUTS], self._data[CONF_OUTPUTS]
         errors = {}
 
+        presets = preset_names(None)
         if user_input is not None:
-            in_names, out_names = parse_names(user_input, inputs, outputs)
+            in_names, out_names, presets = parse_names(user_input, inputs, outputs)
             if error := names_error(in_names, out_names):
                 errors["base"] = error
             else:
-                return self._create(in_names, out_names)
+                return self._create(in_names, out_names, presets)
         else:
             in_names = default_names(None, inputs, "Input")
             out_names = default_names(None, outputs, "Output")
 
         return self.async_show_form(
-            step_id="names", data_schema=names_schema(in_names, out_names), errors=errors
+            step_id="names", data_schema=names_schema(in_names, out_names, presets), errors=errors
         )
 
     async def async_step_finish(self, user_input=None):
         return self._create(
             default_names(None, self._data[CONF_INPUTS], "Input"),
             default_names(None, self._data[CONF_OUTPUTS], "Output"),
+            preset_names(None),
         )
 
-    def _create(self, in_names: list[str], out_names: list[str]):
+    def _create(self, in_names: list[str], out_names: list[str], presets: list[str]):
         return self.async_create_entry(
             title=f"PHD Matrix {self._data[CONF_MODEL]} ({self._data[CONF_HOST]})",
             data=self._data,
-            options={CONF_INPUT_NAMES: in_names, CONF_OUTPUT_NAMES: out_names},
+            options={
+                CONF_INPUT_NAMES: in_names,
+                CONF_OUTPUT_NAMES: out_names,
+                CONF_PRESET_NAMES: presets,
+                CONF_COMMANDS: [],
+            },
         )
 
     # Helpers
@@ -312,30 +345,120 @@ class PHDConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return "192.168.1.0/24"
 
 
-# ---- Configure (rename later) ------------------------------------------------
+# ---- Configure (after setup) ---------------------------------------------------
+
+BAUD_RATES = ["9600", "19200", "38400", "57600", "115200", "4800"]
 
 
 class PHDOptionsFlow(config_entries.OptionsFlow):
-    """Rename outputs and inputs after setup."""
+    """Rename things, and add or remove custom serial commands."""
+
+    def _counts(self) -> tuple[int, int]:
+        data = self.config_entry.data
+        return data.get(CONF_INPUTS, DEFAULT_INPUTS), data.get(CONF_OUTPUTS, DEFAULT_OUTPUTS)
+
+    def _save(self, **changes):
+        return self.async_create_entry(data={**self.config_entry.options, **changes})
+
+    def _output_names(self) -> list[str]:
+        return default_names(self.config_entry.options.get(CONF_OUTPUT_NAMES), self._counts()[1], "Output")
 
     async def async_step_init(self, user_input=None):
-        entry = self.config_entry
-        inputs = entry.data.get(CONF_INPUTS, DEFAULT_INPUTS)
-        outputs = entry.data.get(CONF_OUTPUTS, DEFAULT_OUTPUTS)
+        menu = ["names", "add_command"]
+        if self.config_entry.options.get(CONF_COMMANDS):
+            menu.append("remove_command")
+        return self.async_show_menu(step_id="init", menu_options=menu)
+
+    async def async_step_names(self, user_input=None):
+        options = self.config_entry.options
+        inputs, outputs = self._counts()
         errors = {}
 
         if user_input is not None:
-            in_names, out_names = parse_names(user_input, inputs, outputs)
+            in_names, out_names, presets = parse_names(user_input, inputs, outputs)
             if error := names_error(in_names, out_names):
                 errors["base"] = error
             else:
-                return self.async_create_entry(
-                    data={CONF_INPUT_NAMES: in_names, CONF_OUTPUT_NAMES: out_names}
+                return self._save(
+                    **{CONF_INPUT_NAMES: in_names, CONF_OUTPUT_NAMES: out_names, CONF_PRESET_NAMES: presets}
                 )
         else:
-            in_names = default_names(entry.options.get(CONF_INPUT_NAMES), inputs, "Input")
-            out_names = default_names(entry.options.get(CONF_OUTPUT_NAMES), outputs, "Output")
+            in_names = default_names(options.get(CONF_INPUT_NAMES), inputs, "Input")
+            out_names = default_names(options.get(CONF_OUTPUT_NAMES), outputs, "Output")
+            presets = preset_names(options.get(CONF_PRESET_NAMES))
 
         return self.async_show_form(
-            step_id="init", data_schema=names_schema(in_names, out_names), errors=errors
+            step_id="names", data_schema=names_schema(in_names, out_names, presets), errors=errors
         )
+
+    async def async_step_add_command(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            data = user_input["data"].strip()
+            if not data:
+                errors["data"] = "empty_command"
+            elif "!" in data:
+                errors["data"] = "exclamation"
+            elif user_input["format"] == "hex" and not all(
+                c in "0123456789abcdefABCDEF " for c in data
+            ):
+                errors["data"] = "bad_hex"
+            else:
+                command = {
+                    "id": uuid.uuid4().hex[:8],
+                    "name": user_input[CONF_NAME].strip(),
+                    "output": int(user_input["output"]),
+                    "format": user_input["format"],
+                    "data": data,
+                    "baud": int(user_input["baud"]),
+                }
+                commands = [*self.config_entry.options.get(CONF_COMMANDS, []), command]
+                return self._save(**{CONF_COMMANDS: commands})
+
+        outputs = [
+            SelectOptionDict(value=str(i), label=name)
+            for i, name in enumerate(self._output_names(), start=1)
+        ]
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_NAME): str,
+                vol.Required("output", default="1"): SelectSelector(
+                    SelectSelectorConfig(options=outputs, mode=SelectSelectorMode.DROPDOWN)
+                ),
+                vol.Required("format", default="ascii"): SelectSelector(
+                    SelectSelectorConfig(
+                        options=["ascii", "hex"], translation_key="format", mode=SelectSelectorMode.LIST
+                    )
+                ),
+                vol.Required("data"): str,
+                vol.Required("baud", default="9600"): SelectSelector(
+                    SelectSelectorConfig(options=BAUD_RATES, mode=SelectSelectorMode.DROPDOWN)
+                ),
+            }
+        )
+        if user_input is not None:
+            schema = self.add_suggested_values_to_schema(schema, user_input)
+        return self.async_show_form(step_id="add_command", data_schema=schema, errors=errors)
+
+    async def async_step_remove_command(self, user_input=None):
+        commands = self.config_entry.options.get(CONF_COMMANDS, [])
+        if user_input is not None:
+            remove = set(user_input.get("commands", []))
+            return self._save(**{CONF_COMMANDS: [c for c in commands if c["id"] not in remove]})
+
+        names = self._output_names()
+        choices = [
+            SelectOptionDict(
+                value=c["id"],
+                label=f"{c['name']} ({names[int(c['output']) - 1] if int(c['output']) <= len(names) else 'output ' + str(c['output'])})",
+            )
+            for c in commands
+        ]
+        schema = vol.Schema(
+            {
+                vol.Optional("commands", default=[]): SelectSelector(
+                    SelectSelectorConfig(options=choices, multiple=True, mode=SelectSelectorMode.LIST)
+                )
+            }
+        )
+        return self.async_show_form(step_id="remove_command", data_schema=schema)

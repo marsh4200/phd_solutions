@@ -13,19 +13,12 @@ from .const import (
     DEFAULT_INPUTS,
     DEFAULT_OUTPUTS,
     DOMAIN,
+    default_names,
 )
 from .controller import PHDController
 from .matrix import PHDMatrix
 
 PLATFORMS = ["media_player", "button"]
-
-
-def _names(saved, count: int, prefix: str) -> list[str]:
-    saved = list(saved or [])
-    return [
-        saved[i] if i < len(saved) and saved[i] else f"{prefix} {i + 1}"
-        for i in range(count)
-    ]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -36,12 +29,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
 
     data = entry.data
+    entries = hass.config_entries.async_entries(DOMAIN)
+    index = next((i for i, e in enumerate(entries) if e.entry_id == entry.entry_id), 0)
+
     controller = PHDController(data.get(CONF_HOST), data.get(CONF_PORT, 23))
     matrix = PHDMatrix(
         entry.entry_id,
         controller,
-        _names(entry.options.get(CONF_INPUT_NAMES), data.get(CONF_INPUTS, DEFAULT_INPUTS), "Input"),
-        _names(entry.options.get(CONF_OUTPUT_NAMES), data.get(CONF_OUTPUTS, DEFAULT_OUTPUTS), "Output"),
+        default_names(entry.options.get(CONF_INPUT_NAMES), data.get(CONF_INPUTS, DEFAULT_INPUTS), "Input"),
+        default_names(entry.options.get(CONF_OUTPUT_NAMES), data.get(CONF_OUTPUTS, DEFAULT_OUTPUTS), "Output"),
+        id_prefix="phd_matrix" if index == 0 else f"phd_matrix_{index + 1}",
     )
     hass.data[DOMAIN][entry.entry_id] = {"controller": controller, "matrix": matrix, **data}
 

@@ -23,11 +23,13 @@ class PHDMatrix:
         controller: PHDController,
         input_names: list[str],
         output_names: list[str],
+        id_prefix: str = "phd_matrix",
     ) -> None:
         self.entry_id = entry_id
         self.controller = controller
         self.input_names = input_names
         self.output_names = output_names
+        self.id_prefix = id_prefix  # start of every entity ID, e.g. phd_matrix
         self.routes: dict[int, int] = {}  # output number -> input number
         self.power: bool | None = None
         self._listeners: list[Callable[[], None]] = []
@@ -42,11 +44,22 @@ class PHDMatrix:
 
     @property
     def device_info(self) -> DeviceInfo:
+        """The matrix itself: holds the power buttons."""
         return DeviceInfo(
             identifiers={(DOMAIN, self.entry_id)},
             name=DEVICE_NAME,
             manufacturer=MANUFACTURER,
             model=f"{self.inputs}x{self.outputs} HDMI matrix",
+        )
+
+    def output_device_info(self, output: int) -> DeviceInfo:
+        """One device per output: its media player and its input buttons."""
+        return DeviceInfo(
+            identifiers={(DOMAIN, f"{self.entry_id}_output_{output}")},
+            name=self.output_names[output - 1],
+            manufacturer=MANUFACTURER,
+            model=f"Matrix output {output}",
+            via_device=(DOMAIN, self.entry_id),
         )
 
     def add_listener(self, callback: Callable[[], None]) -> Callable[[], None]:

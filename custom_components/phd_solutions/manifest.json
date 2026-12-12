@@ -1,17 +1,17 @@
 {
   "domain": "phd_solutions",
   "name": "PHD Solutions",
-  "version": "0.1.0",
-  "documentation": "https://github.com/marsh4200/phd_solutions",
-  "issue_tracker": "https://github.com/marsh4200/phd_solutions/issues",
   "codeowners": [
     "@marsh4200"
   ],
+  "config_flow": true,
   "dependencies": [
     "network"
   ],
-  "requirements": [],
-  "iot_class": "local_polling",
+  "documentation": "https://github.com/marsh4200/phd_solutions",
   "integration_type": "hub",
-  "config_flow": true
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/marsh4200/phd_solutions/issues",
+  "requirements": [],
+  "version": "0.2.0"
 }

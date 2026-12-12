@@ -2,20 +2,24 @@
   "config": {
     "step": {
       "user": {
-        "title": "PHD Solutions",
-        "description": "Find your PHD Solutions matrix on the network, or enter its address yourself.",
+        "title": "Set up PHD Solutions matrix",
+        "description": "How would you like to find your matrix?",
         "menu_options": {
-          "scan": "Scan the network",
-          "deep_scan": "Scan every port on one IP",
-          "manual": "Enter IP and port manually"
+          "scan": "Scan my network",
+          "deep_scan": "Scan every port on one IP address",
+          "connection": "Enter IP address manually"
         }
       },
       "scan": {
-        "title": "Scan the network",
-        "description": "Checks every address in the subnet on the ports listed. Ports can be a list and ranges, like 23,80,4000-4010, or 'all' (only for a single IP or a very small subnet).",
+        "title": "Scan network",
+        "description": "Checks every address in the subnet on the ports listed.",
         "data": {
-          "subnet": "Subnet or IP",
+          "subnet": "Subnet or IP address",
           "ports": "Ports"
+        },
+        "data_description": {
+          "subnet": "Your network, filled in from Home Assistant's own address.",
+          "ports": "A list and ranges, like 23,80,4000-4010. Use 'all' only for a single IP address."
         }
       },
       "deep_scan": {
@@ -23,22 +27,212 @@
         "description": "Checks all 65,535 ports on one device. This takes about a minute.",
         "data": {
           "host": "IP address"
+        },
+        "data_description": {
+          "host": "The IP address of the device you think is the matrix."
         }
       },
       "pick": {
-        "title": "Scan results",
-        "description": "Found {count} open port(s). The ones most likely to be the matrix are at the top.",
+        "title": "Select your matrix",
+        "description": "Found {count} open ports. The ones most likely to be the matrix are at the top.",
         "data": {
           "device": "Device"
         }
       },
-      "manual": {
-        "title": "Matrix settings",
+      "connection": {
+        "title": "Connect to matrix",
+        "description": "Enter the matrix's connection details and size.",
         "data": {
           "host": "IP address",
           "port": "Port",
-          "inputs": "Inputs",
-          "outputs": "Outputs"
+          "inputs": "Number of inputs",
+          "outputs": "Number of outputs"
+        },
+        "data_description": {
+          "host": "The IP address of the matrix, like 192.168.110.18.",
+          "port": "The telnet control port. Usually 23.",
+          "inputs": "How many sources the matrix takes, like 4 for a 4x4.",
+          "outputs": "How many screens the matrix feeds, like 4 for a 4x4."
+        }
+      },
+      "name_menu": {
+        "title": "Connected",
+        "description": "Connected to the matrix at {host}. Name your outputs and inputs now, or skip and keep the default names. You can rename them later under Configure.",
+        "menu_options": {
+          "names": "Name outputs and inputs",
+          "finish": "Skip and finish"
+        }
+      },
+      "names": {
+        "title": "Name outputs and inputs",
+        "description": "Give each output and input a name. Leave a name as it is to keep the default.",
+        "sections": {
+          "output_1": {
+            "name": "Output 1",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 1 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_2": {
+            "name": "Output 2",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 2 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_3": {
+            "name": "Output 3",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 3 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_4": {
+            "name": "Output 4",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 4 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_5": {
+            "name": "Output 5",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 5 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_6": {
+            "name": "Output 6",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 6 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_7": {
+            "name": "Output 7",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 7 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_8": {
+            "name": "Output 8",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 8 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_9": {
+            "name": "Output 9",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 9 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_10": {
+            "name": "Output 10",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 10 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_11": {
+            "name": "Output 11",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 11 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_12": {
+            "name": "Output 12",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 12 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_13": {
+            "name": "Output 13",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 13 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_14": {
+            "name": "Output 14",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 14 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_15": {
+            "name": "Output 15",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 15 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_16": {
+            "name": "Output 16",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 16 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "inputs_block": {
+            "name": "Inputs",
+            "description": "What each input is connected to, like DStv or Apple TV. These become the buttons and media player sources.",
+            "data": {
+              "input_1": "Input 1",
+              "input_2": "Input 2",
+              "input_3": "Input 3",
+              "input_4": "Input 4",
+              "input_5": "Input 5",
+              "input_6": "Input 6",
+              "input_7": "Input 7",
+              "input_8": "Input 8",
+              "input_9": "Input 9",
+              "input_10": "Input 10",
+              "input_11": "Input 11",
+              "input_12": "Input 12",
+              "input_13": "Input 13",
+              "input_14": "Input 14",
+              "input_15": "Input 15",
+              "input_16": "Input 16"
+            }
+          }
         }
       }
     },
@@ -46,9 +240,11 @@
       "scanning": "Checking {targets} address and port combinations. This can take a minute or two."
     },
     "error": {
-      "cannot_connect": "Could not connect to that IP and port.",
-      "invalid_scan": "Check the subnet (for example 192.168.110.0/24) and the port list.",
-      "scan_too_big": "That scan is too large. Use a smaller subnet or fewer ports, or scan all ports on a single IP."
+      "cannot_connect": "Failed to connect. Check the IP address and port, and that the matrix is powered on.",
+      "invalid_scan": "Enter a valid subnet (like 192.168.110.0/24) or IP address, and valid ports.",
+      "scan_too_big": "That scan is too large. Use a smaller subnet or fewer ports, or scan every port on a single IP address.",
+      "duplicate_inputs": "Each input needs a different name.",
+      "duplicate_outputs": "Each output needs a different name."
     },
     "abort": {
       "already_configured": "This matrix is already set up."
@@ -57,46 +253,181 @@
   "options": {
     "step": {
       "init": {
-        "title": "Input and output names",
-        "description": "Name each output (the screens) and input (the sources). The names show up on the media players and buttons. Entity IDs stay the same.",
-        "data": {
-          "output_1": "Output 1 name",
-          "output_2": "Output 2 name",
-          "output_3": "Output 3 name",
-          "output_4": "Output 4 name",
-          "output_5": "Output 5 name",
-          "output_6": "Output 6 name",
-          "output_7": "Output 7 name",
-          "output_8": "Output 8 name",
-          "output_9": "Output 9 name",
-          "output_10": "Output 10 name",
-          "output_11": "Output 11 name",
-          "output_12": "Output 12 name",
-          "output_13": "Output 13 name",
-          "output_14": "Output 14 name",
-          "output_15": "Output 15 name",
-          "output_16": "Output 16 name",
-          "input_1": "Input 1 name",
-          "input_2": "Input 2 name",
-          "input_3": "Input 3 name",
-          "input_4": "Input 4 name",
-          "input_5": "Input 5 name",
-          "input_6": "Input 6 name",
-          "input_7": "Input 7 name",
-          "input_8": "Input 8 name",
-          "input_9": "Input 9 name",
-          "input_10": "Input 10 name",
-          "input_11": "Input 11 name",
-          "input_12": "Input 12 name",
-          "input_13": "Input 13 name",
-          "input_14": "Input 14 name",
-          "input_15": "Input 15 name",
-          "input_16": "Input 16 name"
+        "title": "Name outputs and inputs",
+        "description": "Rename outputs and inputs. Entity IDs stay the same, so dashboards and automations keep working.",
+        "sections": {
+          "output_1": {
+            "name": "Output 1",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 1 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_2": {
+            "name": "Output 2",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 2 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_3": {
+            "name": "Output 3",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 3 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_4": {
+            "name": "Output 4",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 4 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_5": {
+            "name": "Output 5",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 5 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_6": {
+            "name": "Output 6",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 6 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_7": {
+            "name": "Output 7",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 7 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_8": {
+            "name": "Output 8",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 8 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_9": {
+            "name": "Output 9",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 9 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_10": {
+            "name": "Output 10",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 10 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_11": {
+            "name": "Output 11",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 11 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_12": {
+            "name": "Output 12",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 12 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_13": {
+            "name": "Output 13",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 13 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_14": {
+            "name": "Output 14",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 14 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_15": {
+            "name": "Output 15",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 15 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "output_16": {
+            "name": "Output 16",
+            "data": {
+              "name": "Name"
+            },
+            "data_description": {
+              "name": "What output 16 feeds, like Lounge TV. This becomes the device name."
+            }
+          },
+          "inputs_block": {
+            "name": "Inputs",
+            "description": "What each input is connected to, like DStv or Apple TV. These become the buttons and media player sources.",
+            "data": {
+              "input_1": "Input 1",
+              "input_2": "Input 2",
+              "input_3": "Input 3",
+              "input_4": "Input 4",
+              "input_5": "Input 5",
+              "input_6": "Input 6",
+              "input_7": "Input 7",
+              "input_8": "Input 8",
+              "input_9": "Input 9",
+              "input_10": "Input 10",
+              "input_11": "Input 11",
+              "input_12": "Input 12",
+              "input_13": "Input 13",
+              "input_14": "Input 14",
+              "input_15": "Input 15",
+              "input_16": "Input 16"
+            }
+          }
         }
       }
     },
     "error": {
-      "duplicate_names": "Each input needs a different name."
+      "duplicate_inputs": "Each input needs a different name.",
+      "duplicate_outputs": "Each output needs a different name."
     }
   }
 }

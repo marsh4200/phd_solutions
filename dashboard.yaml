@@ -1,26 +1,27 @@
-# PHD Matrix dashboard (4 inputs x 4 outputs, default entity IDs).
-# Add a dashboard > three dots > Raw configuration editor, and paste this in.
-# Each output has a card; the input it is on shows a tick.
+# PHD Matrix dashboard for a 4x4 matrix.
+# Settings > Dashboards > Add dashboard > open it > three dots > Edit dashboard >
+# three dots > Raw configuration editor, then paste this in.
+# Entity IDs stay the same when you rename outputs and inputs, so this keeps working.
 title: HDMI matrix
 views:
   - title: Matrix
     path: matrix
     cards:
-      - type: horizontal-stack
+      - type: grid
+        columns: 2
+        square: false
         cards:
-          - type: button
+          - type: tile
             entity: button.phd_matrix_power_on
-            name: Power on
-            show_state: false
+            hide_state: true
             tap_action:
               action: perform-action
               perform_action: button.press
               target:
                 entity_id: button.phd_matrix_power_on
-          - type: button
+          - type: tile
             entity: button.phd_matrix_power_off
-            name: Power off
-            show_state: false
+            hide_state: true
             tap_action:
               action: perform-action
               perform_action: button.press
@@ -35,37 +36,37 @@ views:
             columns: 4
             square: false
             cards:
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_1_input_1
-                name: Input 1
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_1_input_1
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_1_input_2
-                name: Input 2
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_1_input_2
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_1_input_3
-                name: Input 3
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_1_input_3
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_1_input_4
-                name: Input 4
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
@@ -80,37 +81,37 @@ views:
             columns: 4
             square: false
             cards:
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_2_input_1
-                name: Input 1
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_2_input_1
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_2_input_2
-                name: Input 2
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_2_input_2
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_2_input_3
-                name: Input 3
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_2_input_3
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_2_input_4
-                name: Input 4
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
@@ -125,37 +126,37 @@ views:
             columns: 4
             square: false
             cards:
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_3_input_1
-                name: Input 1
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_3_input_1
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_3_input_2
-                name: Input 2
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_3_input_2
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_3_input_3
-                name: Input 3
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_3_input_3
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_3_input_4
-                name: Input 4
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
@@ -170,37 +171,37 @@ views:
             columns: 4
             square: false
             cards:
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_4_input_1
-                name: Input 1
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_4_input_1
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_4_input_2
-                name: Input 2
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_4_input_2
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_4_input_3
-                name: Input 3
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press
                   target:
                     entity_id: button.phd_matrix_output_4_input_3
-              - type: button
+              - type: tile
                 entity: button.phd_matrix_output_4_input_4
-                name: Input 4
-                show_state: false
+                vertical: true
+                hide_state: true
                 tap_action:
                   action: perform-action
                   perform_action: button.press

@@ -24,6 +24,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
 
 class PHDOutput(MediaPlayerEntity, RestoreEntity):
     _attr_has_entity_name = True
+    _attr_name = None  # takes the output device's name, e.g. "Lounge TV"
     _attr_device_class = MediaPlayerDeviceClass.TV
     _attr_should_poll = False
     _attr_supported_features = (
@@ -33,9 +34,10 @@ class PHDOutput(MediaPlayerEntity, RestoreEntity):
     def __init__(self, matrix: PHDMatrix, output: int) -> None:
         self._matrix = matrix
         self._output = output
-        self._attr_name = matrix.output_names[output - 1]
         self._attr_unique_id = f"{matrix.entry_id}_output_{output}"
-        self._attr_device_info = matrix.device_info
+        self._attr_device_info = matrix.output_device_info(output)
+        # Fixed entity ID so dashboards keep working when outputs are renamed.
+        self.entity_id = f"media_player.{matrix.id_prefix}_output_{output}"
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

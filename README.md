@@ -3,7 +3,8 @@
 Controls a PHD Solutions HDMI matrix over telnet (port 23 by default).
 
 - Each output is a media player. Its sources are the inputs.
-- A press button for every output and input pair, plus Power on and Power off.
+- Each output is its own device holding its media player and a press button per input.
+- The matrix device holds Power on and Power off.
 - The button for an output's current input shows a tick.
 - Network scan during setup to find the matrix.
 - Name inputs and outputs under Configure.

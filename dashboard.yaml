@@ -1,0 +1,208 @@
+# PHD Matrix dashboard (4 inputs x 4 outputs, default entity IDs).
+# Add a dashboard > three dots > Raw configuration editor, and paste this in.
+# Each output has a card; the input it is on shows a tick.
+title: HDMI matrix
+views:
+  - title: Matrix
+    path: matrix
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: button.phd_matrix_power_on
+            name: Power on
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.phd_matrix_power_on
+          - type: button
+            entity: button.phd_matrix_power_off
+            name: Power off
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.phd_matrix_power_off
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: media_player.phd_matrix_output_1
+            state_content: source
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: button
+                entity: button.phd_matrix_output_1_input_1
+                name: Input 1
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_1_input_1
+              - type: button
+                entity: button.phd_matrix_output_1_input_2
+                name: Input 2
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_1_input_2
+              - type: button
+                entity: button.phd_matrix_output_1_input_3
+                name: Input 3
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_1_input_3
+              - type: button
+                entity: button.phd_matrix_output_1_input_4
+                name: Input 4
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_1_input_4
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: media_player.phd_matrix_output_2
+            state_content: source
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: button
+                entity: button.phd_matrix_output_2_input_1
+                name: Input 1
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_2_input_1
+              - type: button
+                entity: button.phd_matrix_output_2_input_2
+                name: Input 2
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_2_input_2
+              - type: button
+                entity: button.phd_matrix_output_2_input_3
+                name: Input 3
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_2_input_3
+              - type: button
+                entity: button.phd_matrix_output_2_input_4
+                name: Input 4
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_2_input_4
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: media_player.phd_matrix_output_3
+            state_content: source
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: button
+                entity: button.phd_matrix_output_3_input_1
+                name: Input 1
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_3_input_1
+              - type: button
+                entity: button.phd_matrix_output_3_input_2
+                name: Input 2
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_3_input_2
+              - type: button
+                entity: button.phd_matrix_output_3_input_3
+                name: Input 3
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_3_input_3
+              - type: button
+                entity: button.phd_matrix_output_3_input_4
+                name: Input 4
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_3_input_4
+      - type: vertical-stack
+        cards:
+          - type: tile
+            entity: media_player.phd_matrix_output_4
+            state_content: source
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: button
+                entity: button.phd_matrix_output_4_input_1
+                name: Input 1
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_4_input_1
+              - type: button
+                entity: button.phd_matrix_output_4_input_2
+                name: Input 2
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_4_input_2
+              - type: button
+                entity: button.phd_matrix_output_4_input_3
+                name: Input 3
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_4_input_3
+              - type: button
+                entity: button.phd_matrix_output_4_input_4
+                name: Input 4
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: button.press
+                  target:
+                    entity_id: button.phd_matrix_output_4_input_4

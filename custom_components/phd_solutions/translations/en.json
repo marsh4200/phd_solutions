@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PHD Solutions",
+        "description": "Find your PHD Solutions matrix on the network, or enter its address yourself.",
+        "menu_options": {
+          "scan": "Scan the network",
+          "deep_scan": "Scan every port on one IP",
+          "manual": "Enter IP and port manually"
+        }
+      },
+      "scan": {
+        "title": "Scan the network",
+        "description": "Checks every address in the subnet on the ports listed. Ports can be a list and ranges, like 23,80,4000-4010, or 'all' (only for a single IP or a very small subnet).",
+        "data": {
+          "subnet": "Subnet or IP",
+          "ports": "Ports"
+        }
+      },
+      "deep_scan": {
+        "title": "Scan every port",
+        "description": "Checks all 65,535 ports on one device. This takes about a minute.",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "pick": {
+        "title": "Scan results",
+        "description": "Found {count} open port(s). The ones most likely to be the matrix are at the top.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "Matrix settings",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "inputs": "Inputs",
+          "outputs": "Outputs"
+        }
+      }
+    },
+    "progress": {
+      "scanning": "Checking {targets} address and port combinations. This can take a minute or two."
+    },
+    "error": {
+      "cannot_connect": "Could not connect to that IP and port.",
+      "invalid_scan": "Check the subnet (for example 192.168.110.0/24) and the port list.",
+      "scan_too_big": "That scan is too large. Use a smaller subnet or fewer ports, or scan all ports on a single IP."
+    },
+    "abort": {
+      "already_configured": "This matrix is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Input and output names",
+        "description": "Name each output (the screens) and input (the sources). The names show up on the media players and buttons. Entity IDs stay the same.",
+        "data": {
+          "output_1": "Output 1 name",
+          "output_2": "Output 2 name",
+          "output_3": "Output 3 name",
+          "output_4": "Output 4 name",
+          "output_5": "Output 5 name",
+          "output_6": "Output 6 name",
+          "output_7": "Output 7 name",
+          "output_8": "Output 8 name",
+          "output_9": "Output 9 name",
+          "output_10": "Output 10 name",
+          "output_11": "Output 11 name",
+          "output_12": "Output 12 name",
+          "output_13": "Output 13 name",
+          "output_14": "Output 14 name",
+          "output_15": "Output 15 name",
+          "output_16": "Output 16 name",
+          "input_1": "Input 1 name",
+          "input_2": "Input 2 name",
+          "input_3": "Input 3 name",
+          "input_4": "Input 4 name",
+          "input_5": "Input 5 name",
+          "input_6": "Input 6 name",
+          "input_7": "Input 7 name",
+          "input_8": "Input 8 name",
+          "input_9": "Input 9 name",
+          "input_10": "Input 10 name",
+          "input_11": "Input 11 name",
+          "input_12": "Input 12 name",
+          "input_13": "Input 13 name",
+          "input_14": "Input 14 name",
+          "input_15": "Input 15 name",
+          "input_16": "Input 16 name"
+        }
+      }
+    },
+    "error": {
+      "duplicate_names": "Each input needs a different name."
+    }
+  }
+}
